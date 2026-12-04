@@ -199,28 +199,58 @@ details.more summary{cursor:pointer;opacity:.85;font-size:.9rem;padding:6px 0}
 #oCard.champ .opct b{color:#ffd34d;text-shadow:0 0 22px rgba(255,211,77,.6)}
 #oCard.champ .ogm{font-size:1.15rem}
 .lb .logo{justify-content:center;margin-left:auto;margin-right:auto}
-#oCard{padding:12px 14px!important}
-#oCard .obn{font-size:1.05rem;padding:6px 8px;margin-bottom:4px}
-#oCard .owho{font-size:1rem;margin-top:2px}
-#oCard .odt{opacity:.75;font-size:.8rem;font-weight:400}
-#oCard .opct{margin:2px 0}
-#oCard .opct small{font-size:.75rem}
-#oCard .opct b{font-size:2.6rem}
-#oCard .opbar{height:8px;margin:2px 12px}
-#oCard .ofb{font-size:.82rem;margin-top:2px;line-height:1.5}
-#oCard .obig{margin:6px 0 2px;gap:8px}
-#oCard .obig>div{padding:6px 4px;border-radius:12px}
-#oCard .obig b,#oCard #oScore{font-size:1.5rem;line-height:1.2}
-#oCard .spec{margin:6px 4px 2px}
-#oCard .specbar{margin:26px 6px 4px;height:12px}
-#oCard .ostats{display:flex;justify-content:center;gap:8px;margin:8px 0 4px}
-#oCard .ostats span{border-radius:10px;padding:3px 12px;font-weight:900;background:rgba(255,255,255,.1)}
-#oCard .oc1{color:#a3e635}#oCard .oc2{color:#ff7a8a}
-#oCard .oc3{font-size:1.3rem;background:rgba(34,211,238,.18);color:#7ee8f7;direction:ltr}
-#oCard .omini{font-size:.75rem;margin:2px 0}
-#oCard .lvt{display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:center;margin:6px 0;font-size:.78rem;font-weight:800}
-#oCard .onote{font-size:.65rem;margin:4px 0 0}
-#oCard .brow{margin-top:6px}
+/* ── کارت نتیجه: همه‌چیز در یک صفحه، بدون اسکرول ── */
+#over{padding:6px;align-items:center}
+#oCard{padding:14px 18px!important;gap:9px;max-height:calc(100dvh - 16px);overflow:hidden;display:flex;width:min(660px,96vw)}
+@media(min-width:760px) and (max-height:1000px){
+ #oCard{zoom:min(1.42,calc((100dvh - 26px)/560))}
+}
+@media(max-width:759px){
+ #oCard{zoom:min(1.16,calc((100dvh - 26px)/600))}
+}
+#oCard .obn{font-size:1rem;padding:5px 8px;margin-bottom:1px}
+#oCard .obn small{font-size:.72rem}
+#oCard .owho{font-size:1rem;margin-top:0;line-height:1.45;font-weight:800}
+#oCard .odt{opacity:.95;font-size:.78rem;font-weight:700}
+#oCard .opct{margin:0}
+#oCard .opct small{font-size:.68rem}
+#oCard .opct b{font-size:1.9rem;line-height:1.05}
+#oCard .opbar{height:6px;margin:1px 12px}
+#oCard .ofb{font-size:.74rem;margin-top:1px;line-height:1.4}
+#oCard .obig{margin:2px 0 0;gap:7px}
+#oCard .obig>div{padding:4px 3px;border-radius:10px}
+#oCard .obig small{font-size:.66rem}
+#oCard .obig b,#oCard #oScore{font-size:1.25rem;line-height:1.15}
+#oCard .spec{margin:2px 4px 0}
+#oCard .specbar{margin:20px 6px 3px;height:9px}
+#oCard .specmark{height:20px;top:-4px}
+#oCard .specmark b{bottom:26px;font-size:.72rem;padding:0 7px}
+#oCard .spt,#oCard .spl{font-size:.7rem;opacity:1;font-weight:700}
+#oCard .ostats{gap:6px;margin:2px 0 0}
+#oCard .ostats span{border-radius:9px;padding:2px 10px;font-size:.8rem}
+#oCard .oc3{font-size:1rem;background:rgba(34,211,238,.18);color:#7ee8f7;direction:ltr}
+#oCard .omini{font-size:.76rem;margin:0;opacity:.95}
+#oCard .lvt{gap:3px 10px;margin:2px 0;font-size:.76rem}
+#oCard .onote{font-size:.68rem;margin:2px 0 0}
+#oCard .brow{margin-top:2px;gap:8px}
+#oCard .brow .btn{padding:8px 12px;font-size:.88rem;border-radius:13px}
+#oCard #rev{gap:4px}
+#oCard #revC span{font-size:.78rem;padding:4px 10px}
+#oCard .lbl{font-size:.74rem}
+#oCard .onote{color:#cfc4e8}
+@media(max-height:700px){
+ #oCard{padding:8px 11px!important;gap:4px}
+ #oCard .obn{font-size:.9rem;padding:4px 7px}
+ #oCard .opct b{font-size:1.6rem}
+ #oCard .obig b,#oCard #oScore{font-size:1.1rem}
+ #oCard .ofb{font-size:.68rem}
+ #oCard .specbar{margin:18px 6px 3px;height:8px}
+ #oCard .brow .btn{padding:6px 10px;font-size:.82rem}
+}
+@media(max-height:600px){
+ #oCard .ofb,#oCard .onote{display:none}
+ #oCard .specbar{margin:16px 6px 2px}
+}
 </style>
 </head>
 <body>
@@ -319,8 +349,8 @@ details.more summary{cursor:pointer;opacity:.85;font-size:.9rem;padding:6px 0}
   <div class="omini" id="oMini"></div>
   <div id="lvTab" class="lvt"></div>
   <div id="rev"><div class="lbl">📖 مرور مقدار عددی‌ها</div><div id="revC"></div></div>
-  <div class="brow"><button class="btn bp" id="againB" type="button">↻ دوباره بدو</button><button class="btn bg" id="oMenuB" type="button">⌂ منو</button></div>
-  <div class="onote">برای معلم از این صفحه اسکرین‌شات بگیر و بفرست.</div>
+  <div class="brow"><button class="btn bp" id="againB" type="button">↻ دوباره بدو</button><button class="btn bg" id="oShot" type="button">📸 اسکرین‌شات</button><button class="btn bg" id="oMenuB" type="button">⌂ منو</button></div>
+  <div class="onote" id="oNote">برای معلم از این صفحه اسکرین‌شات بگیر و بفرست.</div>
 </div></div>
 <noscript><div style="position:fixed;inset:0;background:#12082b;color:#fff3e0;display:grid;place-items:center;font-family:Tahoma,sans-serif;z-index:99">این بازی به جاوااسکریپت نیاز دارد.</div></noscript>
 
@@ -581,6 +611,44 @@ function over(){G.mode='over';G.nb=false;const win=G.win,ch=G.champ,N=ch?15:25,M
  const rv=$('rev'),rc=$('revC');rc.innerHTML='';if(S.m&&G.tot>0){rv.classList.add('on');if(G.wrong.length)G.wrong.slice(-4).forEach(w=>{const s=document.createElement('span');s.innerHTML=exp(w.q+' | '+w.given+' → '+w.a);rc.appendChild(s);});else{const s=document.createElement('span');s.textContent='همهٔ جواب‌ها درست بود ✓';rc.appendChild(s);}}else rv.classList.remove('on');
  G.oShown=0;ov('over',true);musLevel(.3);vis();if(win||newCh){SFX.rec();burst(0,2.5,2,40,['#ffb020','#a3e635','#22d3ee','#ff2e88'],5,7,1.1,7);}else SFX.over();setTimeout(()=>$('againB').focus(),80);}
 
+/* 📸 عکس گرفتن از کارت نتیجه و ذخیره/ارسال به معلم */
+function shotCard(){
+ const card=$('oCard'),r=card.getBoundingClientRect(),S=2,W2=Math.ceil(r.width),H2=Math.ceil(r.height);
+ const c=document.createElement('canvas');c.width=W2*S;c.height=H2*S;const x=c.getContext('2d');x.scale(S,S);
+ x.fillStyle='#12082b';x.fillRect(0,0,W2,H2);
+ const rad=22;x.beginPath();if(x.roundRect)x.roundRect(1,1,W2-2,H2-2,rad);else x.rect(1,1,W2-2,H2-2);
+ const g=x.createLinearGradient(0,0,W2,H2);g.addColorStop(0,'#241456');g.addColorStop(1,'#170b38');x.fillStyle=g;x.fill();
+ x.lineWidth=2;x.strokeStyle=card.classList.contains('champ')?'#ffd34d':'#7c3aed';x.stroke();
+ x.save();x.beginPath();if(x.roundRect)x.roundRect(1,1,W2-2,H2-2,rad);else x.rect(1,1,W2-2,H2-2);x.clip();x.translate(-r.left,-r.top);
+ const cvr=cv.getBoundingClientRect();
+ try{x.drawImage(cv,(cvr.left-r.left)*1,(cvr.top-r.top)*1,cvr.width,cvr.height);}catch(e){}
+ const paint=(el)=>{
+  const st2=getComputedStyle(el),rc=el.getBoundingClientRect(),bx=rc.left-r.left,by=rc.top-r.top;
+  if(st2.backgroundColor&&st2.backgroundColor!=='rgba(0, 0, 0, 0)'){x.fillStyle=st2.backgroundColor;x.fillRect(bx,by,rc.width,rc.height);}
+  if(st2.backgroundImage&&st2.backgroundImage!=='none'&&st2.backgroundImage.indexOf('gradient')>-1){
+   try{const bg=x.createLinearGradient(bx,by,bx+rc.width,by+rc.height);const cs=st2.backgroundImage.match(/#[0-9a-f]{3,8}|rgba?\([^)]+\)/gi)||[];if(cs.length>=2){bg.addColorStop(0,cs[0]);bg.addColorStop(1,cs[cs.length-1]);x.fillStyle=bg;x.fillRect(bx,by,rc.width,rc.height);}}catch(e){}}
+  if(st2.borderTopWidth!=='0px'&&st2.borderTopStyle!=='none'){x.strokeStyle=st2.borderTopColor;x.lineWidth=parseFloat(st2.borderTopWidth)||1;x.strokeRect(bx+ .5,by+.5,rc.width-1,rc.height-1);}
+  if(st2.borderRadius&&st2.borderRadius!=='0px'&&st2.backgroundColor!=='rgba(0, 0, 0, 0)'){}
+  let has=false;
+  for(const n of el.childNodes){if(n.nodeType===3&&n.textContent.trim())has=true;}
+  if(has){
+   const fs=parseFloat(st2.fontSize)||14,fw=st2.fontWeight||'700',col=st2.color;
+   x.font=fw+' '+fs+'px Vazirmatn,Tahoma,Arial,sans-serif';x.fillStyle=col;x.textBaseline='middle';
+   const dir=st2.direction==='ltr'?'ltr':'rtl';
+   x.direction=dir;x.textAlign=dir==='rtl'?'right':'left';
+   const tx=dir==='rtl'?bx+rc.width-6:bx+6;
+   const txt2=el.textContent.replace(/\s+/g,' ').trim();
+   x.fillText(txt2,tx,by+rc.height/2,rc.width-10);
+  }
+  for(const ch2 of el.children)paint(ch2);
+ };
+ paint(card);
+ x.restore();
+ const nm='X-Train-'+((PL.name||'student').replace(/[^\u0600-\u06FF\w]+/g,'_'))+'-'+new Date().toISOString().slice(0,10)+'.png';
+ c.toBlob(b=>{const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);},'image/png');
+ const note=$('oNote');if(note)note.textContent='✓ تصویر ذخیره شد؛ همان را برای معلم بفرست.';
+ toast('📸 تصویر نتیجه ذخیره شد','good',2.4);
+}
 /* ایستگاه فکر */
 function stepsHTML(reveal){
  const rows=[['عبارت',gate.q,'']];
@@ -894,7 +962,7 @@ cv.addEventListener('mousedown',()=>{audio();if(G.mode==='running')jump();});cv.
 $('startB').onclick=()=>gostart(false);$('champB').onclick=()=>{if(!$('champB').disabled)gostart(true);};
 $('pName').value=st.g('xtName','');{const sc=st.g('xtClass','');$('pClass').value=sc;if($('pClass').value!==sc)$('pClass').selectedIndex=0;}
 $('pName').addEventListener('input',()=>{$('pName').classList.remove('bad');$('fErr').textContent='';});$('pClass').addEventListener('change',()=>{$('pClass').classList.remove('bad');$('fErr').textContent='';});$('againB').onclick=start;$('pRe').onclick=start;$('resB').onclick=resume;
-$('pQuit').onclick=()=>{SFX.click();menu();};$('oMenuB').onclick=()=>{SFX.click();menu();};$('tQuit').onclick=()=>{SFX.click();menu();};
+$('pQuit').onclick=()=>{SFX.click();menu();};$('oMenuB').onclick=()=>{SFX.click();menu();};$('oShot').onclick=()=>{SFX.click();shotCard();};$('tQuit').onclick=()=>{SFX.click();menu();};
 $('pauseB').onclick=pause;$('sndB').onclick=()=>{audio();setSnd(!S.s);SFX.click();};
 $('hintB').onclick=thinkHint;$('contB').onclick=thinkContinue;
 [0,1,2].forEach(i=>{$('tc'+i).onclick=()=>thinkAnswer(i);$('tc'+i).onmouseenter=()=>{if(!gate.done){G.thIdx=i;syncSel();}};});
