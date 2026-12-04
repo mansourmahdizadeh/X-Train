@@ -586,15 +586,17 @@ function pause(){if(G.mode!=='running')return;G.mode='paused';SFX.click();tx('pS
 function resume(){if(G.mode!=='paused')return;SFX.click();ov('pauseOv',false);count(2.4);}
 function menu(){clearWorld();resetP();G.mode='menu';G.menuT=0;G.speed=6;ov('menu',true);ov('over',false);ov('pauseOv',false);$('cd').classList.remove('on');{const un=CHAMP_OPEN||st.g('champ',false);$('champB').disabled=!un;$('champB').textContent=un?'🏆 چالش قهرمانان':'🔒 چالش قهرمانان (با تمام‌کردن ۵ سطح باز می‌شود)';}musLevel(.42);vis();}
 function crash(){G.mode='crash';G.crash=0;G.shake=1;G.tumble=0;SFX.crash();fl('fR');burst(G.x,1,0,46,['#ff2e88','#ffb020','#22d3ee','#fff'],7,6,.9,12);musLevel(.14);setTimeout(()=>{if(G.mode==='over')musLevel(.3);},1200);vis();}
-function over(){G.mode='over';G.nb=false;const win=G.win,ch=G.champ,N=ch?15:25,MAXS=ch?9000:7500,pct=Math.min(100,Math.round(G.ok*100/N));
+function over(){G.mode='over';G.nb=false;const ch=G.champ,N=ch?15:25,MAXS=ch?9000:7500,pct=Math.min(100,Math.round(G.ok*100/N));
+ const win=ch?(pct>=93):(pct>=60);
  bank+=G.coins;st.s('bank',bank);
  const card=$('oCard');card.classList.toggle('champ',!!ch);card.classList.toggle('won',!!win&&!ch);card.classList.toggle('lost',!win&&!ch);
-  $('oBan').innerHTML=ch?(win?'👑 قهرمان شدی!':'👑 چالش قهرمانان'):(win?'🏆 عالی بود!':'😢 ناتمام ماند');
+  $('oBan').innerHTML=ch?(pct>=100?'👑 قهرمان واقعی!':pct>=93?'👑 قهرمان شدی!':pct>=80?'👏 خیلی خوب بود!':pct>=60?'👍 خوب بود!':'😢 ناتمام ماند')
+   :(pct>=100?'🏆 عالی بود!':pct>=80?'👏 خیلی خوب بود!':pct>=60?'👍 خوب بود!':'😢 ناتمام ماند');
  $('oName').textContent=PL.name;$('oCls').textContent=PL.cls;$('oDate').textContent=new Date().toLocaleDateString('fa-IR');
  const col=pct>=80?'#2ecc71':pct>=60?'#a3e635':pct>=40?'#ffd34d':pct>=20?'#ff7a3c':'#e63946';
  $('oPct').textContent=fa(pct)+'٪';$('oPct').style.color=ch?'':col;
- let fb=ch?(pct>=100?'👑 قهرمان واقعی! همهٔ سؤال‌های چالش را درست جواب دادی.':pct>=80?'👏 عالی! تقریباً بی‌نقص بود.':pct>=60?'👍 خوب بود. چالش‌های سخت‌تر را دوباره امتحان کن.':pct>=40?'قابل قبول است؛ سطح ۴ و ۵ را مرور کن.':'برای چالش قهرمانان باید سطح‌های اصلی را بیشتر تمرین کنی.')
-  :(pct>=100?'🏆 عالی! همهٔ سؤال‌ها را درست جواب دادی.':pct>=80?'👏 خیلی خوب! فقط چند اشتباه کوچک داشتی.':pct>=60?'👍 خوب است. سطح‌هایی که کمتر درست زدی را مرور کن.':pct>=40?'قابل قبول است؛ با تمرین بیشتر بهتر می‌شود.':'نگران نباش. سطح ۱ و ۲ را مرور کن و دوباره بازی کن.');
+ let fb=ch?(pct>=100?'👑 قهرمان واقعی! همهٔ ۱۵ سؤال چالش را درست جواب دادی.':pct>=93?'👑 قهرمان شدی! تقریباً بی‌نقص بود.':pct>=80?'👏 خیلی خوب بود! فقط یکی‌دو اشتباه کوچک داشتی.':pct>=60?'👍 خوب بود؛ برای قهرمانی باید بالای ۹۳٪ بزنی.':'برای چالش قهرمانان باید سطح‌های اصلی را بیشتر تمرین کنی.')
+  :(pct>=100?'🏆 عالی! همهٔ سؤال‌ها را درست جواب دادی.':pct>=80?'👏 خیلی خوب! فقط چند اشتباه کوچک داشتی.':pct>=60?'👍 خوب بود. سطح‌هایی که کمتر درست زدی را مرور کن.':'نگران نباش. سطح ۱ و ۲ را مرور کن و دوباره بازی کن.');
  if(G.tot>=3&&G.hQ>=G.tot/2)fb+=' برای امتیاز بیشتر، کمتر راهنما بگیر.';
  $('oFb').textContent=fb;$('oPbar').style.width='0%';setTimeout(()=>{$('oPbar').style.width=pct+'%';},120);
  const C=[['#22d3ee','#06202a'],['#a3e635','#1d2a06'],['#ffb020','#2a1a00'],['#ff7a3c','#2a0d00'],['#ff2e88','#ffffff']][Math.min(4,win?4:G.lv)],b1=$('oLvBox');
