@@ -349,7 +349,7 @@ details.more summary{cursor:pointer;opacity:.85;font-size:.9rem;padding:6px 0}
   <div class="omini" id="oMini"></div>
   <div id="lvTab" class="lvt"></div>
   <div id="rev"><div class="lbl">📖 مرور مقدار عددی‌ها</div><div id="revC"></div></div>
-  <div class="brow"><button class="btn bp" id="againB" type="button">↻ دوباره بدو</button><button class="btn bg" id="oShot" type="button">📸 اسکرین‌شات</button><button class="btn bg" id="oMenuB" type="button">⌂ منو</button></div>
+  <div class="brow"><button class="btn bp" id="againB" type="button">↻ دوباره بدو</button><button class="btn bg" id="oMenuB" type="button">⌂ منو</button></div>
   <div class="onote" id="oNote">برای معلم از این صفحه اسکرین‌شات بگیر و بفرست.</div>
 </div></div>
 <noscript><div style="position:fixed;inset:0;background:#12082b;color:#fff3e0;display:grid;place-items:center;font-family:Tahoma,sans-serif;z-index:99">این بازی به جاوااسکریپت نیاز دارد.</div></noscript>
@@ -611,44 +611,6 @@ function over(){G.mode='over';G.nb=false;const win=G.win,ch=G.champ,N=ch?15:25,M
  const rv=$('rev'),rc=$('revC');rc.innerHTML='';if(S.m&&G.tot>0){rv.classList.add('on');if(G.wrong.length)G.wrong.slice(-4).forEach(w=>{const s=document.createElement('span');s.innerHTML=exp(w.q+' | '+w.given+' → '+w.a);rc.appendChild(s);});else{const s=document.createElement('span');s.textContent='همهٔ جواب‌ها درست بود ✓';rc.appendChild(s);}}else rv.classList.remove('on');
  G.oShown=0;ov('over',true);musLevel(.3);vis();if(win||newCh){SFX.rec();burst(0,2.5,2,40,['#ffb020','#a3e635','#22d3ee','#ff2e88'],5,7,1.1,7);}else SFX.over();setTimeout(()=>$('againB').focus(),80);}
 
-/* 📸 عکس گرفتن از کارت نتیجه و ذخیره/ارسال به معلم */
-function shotCard(){
- const card=$('oCard'),r=card.getBoundingClientRect(),S=2,W2=Math.ceil(r.width),H2=Math.ceil(r.height);
- const c=document.createElement('canvas');c.width=W2*S;c.height=H2*S;const x=c.getContext('2d');x.scale(S,S);
- x.fillStyle='#12082b';x.fillRect(0,0,W2,H2);
- const rad=22;x.beginPath();if(x.roundRect)x.roundRect(1,1,W2-2,H2-2,rad);else x.rect(1,1,W2-2,H2-2);
- const g=x.createLinearGradient(0,0,W2,H2);g.addColorStop(0,'#241456');g.addColorStop(1,'#170b38');x.fillStyle=g;x.fill();
- x.lineWidth=2;x.strokeStyle=card.classList.contains('champ')?'#ffd34d':'#7c3aed';x.stroke();
- x.save();x.beginPath();if(x.roundRect)x.roundRect(1,1,W2-2,H2-2,rad);else x.rect(1,1,W2-2,H2-2);x.clip();x.translate(-r.left,-r.top);
- const cvr=cv.getBoundingClientRect();
- try{x.drawImage(cv,(cvr.left-r.left)*1,(cvr.top-r.top)*1,cvr.width,cvr.height);}catch(e){}
- const paint=(el)=>{
-  const st2=getComputedStyle(el),rc=el.getBoundingClientRect(),bx=rc.left-r.left,by=rc.top-r.top;
-  if(st2.backgroundColor&&st2.backgroundColor!=='rgba(0, 0, 0, 0)'){x.fillStyle=st2.backgroundColor;x.fillRect(bx,by,rc.width,rc.height);}
-  if(st2.backgroundImage&&st2.backgroundImage!=='none'&&st2.backgroundImage.indexOf('gradient')>-1){
-   try{const bg=x.createLinearGradient(bx,by,bx+rc.width,by+rc.height);const cs=st2.backgroundImage.match(/#[0-9a-f]{3,8}|rgba?\([^)]+\)/gi)||[];if(cs.length>=2){bg.addColorStop(0,cs[0]);bg.addColorStop(1,cs[cs.length-1]);x.fillStyle=bg;x.fillRect(bx,by,rc.width,rc.height);}}catch(e){}}
-  if(st2.borderTopWidth!=='0px'&&st2.borderTopStyle!=='none'){x.strokeStyle=st2.borderTopColor;x.lineWidth=parseFloat(st2.borderTopWidth)||1;x.strokeRect(bx+ .5,by+.5,rc.width-1,rc.height-1);}
-  if(st2.borderRadius&&st2.borderRadius!=='0px'&&st2.backgroundColor!=='rgba(0, 0, 0, 0)'){}
-  let has=false;
-  for(const n of el.childNodes){if(n.nodeType===3&&n.textContent.trim())has=true;}
-  if(has){
-   const fs=parseFloat(st2.fontSize)||14,fw=st2.fontWeight||'700',col=st2.color;
-   x.font=fw+' '+fs+'px Vazirmatn,Tahoma,Arial,sans-serif';x.fillStyle=col;x.textBaseline='middle';
-   const dir=st2.direction==='ltr'?'ltr':'rtl';
-   x.direction=dir;x.textAlign=dir==='rtl'?'right':'left';
-   const tx=dir==='rtl'?bx+rc.width-6:bx+6;
-   const txt2=el.textContent.replace(/\s+/g,' ').trim();
-   x.fillText(txt2,tx,by+rc.height/2,rc.width-10);
-  }
-  for(const ch2 of el.children)paint(ch2);
- };
- paint(card);
- x.restore();
- const nm='X-Train-'+((PL.name||'student').replace(/[^\u0600-\u06FF\w]+/g,'_'))+'-'+new Date().toISOString().slice(0,10)+'.png';
- c.toBlob(b=>{const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);},'image/png');
- const note=$('oNote');if(note)note.textContent='✓ تصویر ذخیره شد؛ همان را برای معلم بفرست.';
- toast('📸 تصویر نتیجه ذخیره شد','good',2.4);
-}
 /* ایستگاه فکر */
 function stepsHTML(reveal){
  const rows=[['عبارت',gate.q,'']];
@@ -962,7 +924,7 @@ cv.addEventListener('mousedown',()=>{audio();if(G.mode==='running')jump();});cv.
 $('startB').onclick=()=>gostart(false);$('champB').onclick=()=>{if(!$('champB').disabled)gostart(true);};
 $('pName').value=st.g('xtName','');{const sc=st.g('xtClass','');$('pClass').value=sc;if($('pClass').value!==sc)$('pClass').selectedIndex=0;}
 $('pName').addEventListener('input',()=>{$('pName').classList.remove('bad');$('fErr').textContent='';});$('pClass').addEventListener('change',()=>{$('pClass').classList.remove('bad');$('fErr').textContent='';});$('againB').onclick=start;$('pRe').onclick=start;$('resB').onclick=resume;
-$('pQuit').onclick=()=>{SFX.click();menu();};$('oMenuB').onclick=()=>{SFX.click();menu();};$('oShot').onclick=()=>{SFX.click();shotCard();};$('tQuit').onclick=()=>{SFX.click();menu();};
+$('pQuit').onclick=()=>{SFX.click();menu();};$('oMenuB').onclick=()=>{SFX.click();menu();};$('tQuit').onclick=()=>{SFX.click();menu();};
 $('pauseB').onclick=pause;$('sndB').onclick=()=>{audio();setSnd(!S.s);SFX.click();};
 $('hintB').onclick=thinkHint;$('contB').onclick=thinkContinue;
 [0,1,2].forEach(i=>{$('tc'+i).onclick=()=>thinkAnswer(i);$('tc'+i).onmouseenter=()=>{if(!gate.done){G.thIdx=i;syncSel();}};});
